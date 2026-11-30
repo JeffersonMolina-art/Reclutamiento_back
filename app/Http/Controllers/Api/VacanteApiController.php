@@ -194,7 +194,6 @@ class VacanteApiController extends AppBaseController implements HasMiddleware
             ));
 
             $comentario = $vacante->generarComentarioActualizacion();
-            $vacante->estado_id = VacanteEstado::PUBLICADA;
             $vacante->save();
 
             $this->sincronizarHijos($vacante, $validados);

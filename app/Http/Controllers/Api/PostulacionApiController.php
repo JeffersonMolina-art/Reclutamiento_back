@@ -38,7 +38,10 @@ class PostulacionApiController extends AppBaseController implements HasMiddlewar
         return $this->executeOperation(function () use ($request) {
             $consulta = Postulacion::query()
                 ->visiblesPara($request->user())
-                ->where('estado_id', '!=', PostulacionEstado::CONTRATADO)
+                ->whereNotIn('estado_id', [
+                    PostulacionEstado::CONTRATADO,
+                    PostulacionEstado::RECHAZO_OFERTA,
+                ])
                 ->with(['vacante', 'candidato', 'estado.bandeja', 'asignacion']);
 
             $postulaciones = QueryBuilder::for($consulta, $request)
